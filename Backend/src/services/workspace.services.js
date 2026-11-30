@@ -100,7 +100,7 @@ Actualizar un workspace:
 */
 export async function updateWorkspace({ workspace, name, description }) {
     if (!name || !description) {
-        throw new ServerError('name y description son campos obligatorios', 400)
+        throw new ServerError('nombre y descripción son campos obligatorios', 400)
     }
 
     const workspace_updated = await workspace_repository.updateById(

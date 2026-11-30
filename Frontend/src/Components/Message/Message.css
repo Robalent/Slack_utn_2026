@@ -2,6 +2,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
+  min-width: 0;
   padding: var(--space-sm) 12px;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-small);
@@ -14,6 +15,11 @@
   font-weight: 700;
   line-height: 1.4;
   flex-shrink: 0;
+}
+
+.message__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .message--error {

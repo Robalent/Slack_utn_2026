@@ -7,7 +7,7 @@ import useRequest from "../../hooks/useRequest";
 import { updateWorkspace } from "../../services/workspaceService";
 import Message from "../../Components/Message/Message";
 import { Button } from "../../Components/Form/Form";
-
+import './EditWorkspaceScreen.css'
 
 function EditWorkspaceScreen() {
     const { workspace_id } = useParams()
@@ -70,6 +70,9 @@ function EditWorkspaceScreen() {
                 <Button type="submit" loading={loading}>
                     Editar Workspace
                 </Button>
+                <Button className="exit-edit" type="button" onClick={function() {
+                    navigate(`/workspace/${workspace_id}`)    
+                }}>Cancelar</Button>
             </form>
         </div>
     )

@@ -1,0 +1,9 @@
+.exit-edit{
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+        border: 1px solid var(--color-error-border);
+}
+
+.exit-edit:hover{
+    background-color: rgba(179, 38, 30, 0.28) !important;
+}

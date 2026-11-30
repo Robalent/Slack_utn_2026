@@ -82,7 +82,14 @@ export default function MembersList() {
                             <button type="submit" disabled={loading}>{loading ? 'Agregando...' : 'Agregar'}</button>
                         </form>
                         {error && <p>{error}</p>}
-                        <button onClick={function () { setShowForm(false) }}>Cancelar</button>
+                        <button
+                            type="button"
+                            className="modal-content__close"
+                            onClick={function () { setShowForm(false) }}
+                            aria-label="Cerrar"
+                        >
+                            ×
+                        </button>
                     </div>
                 </div>
             )}

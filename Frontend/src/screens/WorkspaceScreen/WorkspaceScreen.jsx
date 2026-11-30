@@ -40,6 +40,7 @@ function WorkspaceScreen() {
                     </aside>
 
                     <main className="workspace__main">
+                        
                         <Outlet />
                     </main>
                 </div>

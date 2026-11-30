@@ -13,7 +13,7 @@ import NewWorkspaceScreen from "./screens/NewWorkspaceScreen/NewWorkspaceScreen"
 import ChannelScreen from "./screens/ChannelScreen/ChannelScreen";
 import NewChannelScreen from "./screens/NewChannelScreen/NewChannel";
 import EditWorkspaceScreen from "./screens/EditWorkspaceScreen/EditWorkspaceScreen"
-
+import WorkspaceWelcome from "./Components/WorkspaceWelcome/WorkspaceWelcome";
 
 const App = () => {
   return (
@@ -24,6 +24,7 @@ const App = () => {
         <Route path='/home'element={<HomeScreen/>}/>
 
         <Route path="/workspace/:workspace_id" element={<WorkspaceScreen/>}>
+          <Route index element={<WorkspaceWelcome/>}/>
           <Route path=":channel_id" element={<ChannelScreen/>}/>
           <Route path="newChannel" element={<NewChannelScreen/>}/>
           <Route path="edit" element={<EditWorkspaceScreen/>}/>

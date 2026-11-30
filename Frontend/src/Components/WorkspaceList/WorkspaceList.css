@@ -6,6 +6,7 @@
 .workspace-card {
   width: 100%;
   max-width: 640px;
+  min-width: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -16,7 +17,7 @@
 .workspace-card__title {
   margin: 0 0 16px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -31,17 +32,17 @@
 
 .workspace-card__reload {
   font-size: var(--font-size-small);
+  font-weight: 600;
   padding: 6px 12px;
-  border: none;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-primary-light);
+  background-color: var(--color-panel);
   color: var(--color-text);
-  font-weight: 700;
   cursor: pointer;
 }
 
 .workspace-card__reload:hover {
-  filter: brightness(0.95);
+  border-color: var(--color-primary);
 }
 
 .workspace-card__list {
@@ -56,6 +57,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  min-width: 0;
   padding: 14px 10px;
   border-radius: var(--radius-md);
   text-decoration: none;
@@ -63,7 +65,7 @@
 }
 
 .workspace-card__item:hover {
-  background-color: var(--color-bg);
+  background-color: var(--color-panel);
 }
 
 .workspace-card__item + .workspace-card__item {
@@ -92,12 +94,12 @@
 
 .workspace-card__name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text);
 }
 
 .workspace-card__item:hover .workspace-card__name {
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
 }
 
 .workspace-card__meta {
@@ -118,21 +120,22 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   padding: 3px 10px;
   border-radius: 999px;
-  background-color: var(--color-bg);
+  background-color: var(--color-panel);
   border: 1px solid var(--color-border);
   font-size: 12px;
   color: var(--color-text);
 }
 
-/* color del borde según el rol (paleta Slack) */
+/* color del borde según el rol */
 .workspace-card__member--owner {
-  border-color: rgba(224, 30, 90, 0.45);
+  border-color: rgba(255, 122, 156, 0.5);
 }
 
 .workspace-card__member--admin {
-  border-color: rgba(18, 100, 163, 0.45);
+  border-color: rgba(125, 211, 252, 0.5);
 }
 
 .workspace-card__member-name {
@@ -150,11 +153,11 @@
 }
 
 .workspace-card__member--owner .workspace-card__member-role {
-  color: #e01e5a;
+  color: #ff7a9c;
 }
 
 .workspace-card__member--admin .workspace-card__member-role {
-  color: #1264a3;
+  color: #7dd3fc;
 }
 
 /* --- Botón para crear un nuevo workspace (debajo de la lista) --- */
@@ -167,8 +170,8 @@
   margin-top: 18px;
   padding: 11px 16px;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--color-surface);
+  font-weight: 600;
+  color: var(--color-on-primary);
   background-color: var(--color-primary);
   border-radius: var(--radius-sm);
   text-decoration: none;
@@ -177,4 +180,10 @@
 
 .workspace-card__create:hover {
   background-color: var(--color-primary-dark);
+}
+
+@media (max-width: 480px) {
+  .workspace-card {
+    padding: 20px 16px;
+  }
 }

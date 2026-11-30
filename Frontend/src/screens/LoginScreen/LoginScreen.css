@@ -11,12 +11,15 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-sidebar);
 }
 
 .login__card {
   width: 100%;
   max-width: 360px;
+  min-width: 0;
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: var(--space-xl) var(--space-lg);
@@ -49,7 +52,7 @@
 
 .login__register-link {
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   margin-left: var(--space-xs);
 }
@@ -72,6 +75,7 @@
   .login__card {
     max-width: none;
     border-radius: 0;
+    border-inline: 0;
     box-shadow: none;
     padding: var(--space-lg) var(--space-md) var(--space-xl);
   }

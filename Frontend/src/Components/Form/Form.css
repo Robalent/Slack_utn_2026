@@ -25,11 +25,12 @@
 
 .form-field__input {
   width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   font-size: var(--font-size-base);
   color: var(--color-text);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   outline: none;
   transition: border-color var(--transition-fast),
@@ -37,11 +38,11 @@
 }
 
 .form-field__input::placeholder {
-  color: rgba(97, 96, 97, 0.65);
+  color: var(--color-placeholder);
 }
 
 .form-field__input:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-primary);
 }
 
 .form-field__input:focus {
@@ -58,8 +59,8 @@
   width: 100%;
   padding: 11px 16px;
   font-size: var(--font-size-base);
-  font-weight: 700;
-  color: var(--color-surface);
+  font-weight: 600;
+  color: var(--color-on-primary);
   background-color: var(--color-primary);
   border: none;
   border-radius: var(--radius-sm);
@@ -78,7 +79,8 @@
 }
 
 .form-button:disabled {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-border-strong);
+  color: var(--color-text-muted);
   cursor: not-allowed;
   opacity: 0.75;
 }
@@ -87,8 +89,8 @@
 .form-button__spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: var(--color-surface);
+  border: 2px solid rgba(4, 18, 31, 0.35);
+  border-top-color: var(--color-on-primary);
   border-radius: var(--radius-round);
   animation: form-button-spin 0.7s linear infinite;
 }

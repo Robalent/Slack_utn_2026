@@ -3,46 +3,50 @@
    Importar una sola vez en main.jsx
    ============================================ */
 
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 :root {
-  /* --- Paleta (estética Slack, azul claro) --- */
-  --color-primary: #36c5f0;
-  --color-primary-dark: #1a9ec4;
-  --color-primary-dark-strong: #147aab;
-  --color-primary-light: #e8f7fd;
+  /* --- Paleta: azul noche --- */
+  --color-sidebar: #0b1b2e;
+  --color-bg: #0f2238;
+  --color-surface: #0f2238;
+  --color-panel: #16304d;
 
-  --color-bg: #f8f8f8;
-  --color-surface: #ffffff;
-  --color-text: #1d1c1d;
-  --color-text-muted: #616061;
+  --color-primary: #38bdf8;
+  --color-primary-dark: #7dd3fc;
+  --color-primary-dark-strong: #38bdf8;
+  --color-primary-light: #16304d;
 
-  --color-border: rgba(29, 28, 29, 0.25);
-  --color-border-strong: rgba(29, 28, 29, 0.45);
+  --color-text: #e6f1fb;
+  --color-text-muted: #9db6cf;
+  --color-on-primary: #04121f;
+  --color-placeholder: #7e98b2;
+
+  --color-border: #1f3f63;
+  --color-border-strong: #2a5380;
 
   /* Mensajes del servidor */
-  --color-error-bg: #fdeceb;
-  --color-error-text: #b3261e;
-  --color-error-border: rgba(179, 38, 30, 0.3);
+  --color-error-bg: rgba(179, 38, 30, 0.16);
+  --color-error-text: #ff9e9e;
+  --color-error-border: rgba(255, 158, 158, 0.32);
 
-  --color-success-bg: #e8f7f1;
-  --color-success-text: #1b6e4b;
-  --color-success-border: rgba(27, 110, 75, 0.3);
+  --color-success-bg: rgba(27, 110, 75, 0.2);
+  --color-success-text: #7ee2b8;
+  --color-success-border: rgba(126, 226, 184, 0.32);
 
   /* --- Tipografía --- */
-  --font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Unbounded", "Lato", -apple-system, BlinkMacSystemFont,
-    sans-serif;
-  --font-size-base: 15px;
-  --font-size-small: 13px;
+  --font-family: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-size-base: 14px;
+  --font-size-small: 12px;
 
   /* --- Formas y sombras --- */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-round: 50%;
 
-  --shadow-card: 0 2px 10px rgba(29, 28, 29, 0.1),
-    0 1px 3px rgba(29, 28, 29, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(54, 197, 240, 0.25);
+  --shadow-card: 0 1px 2px rgba(2, 10, 20, 0.35);
+  --shadow-focus: 0 0 0 3px rgba(56, 189, 248, 0.3);
 
   /* --- Transiciones --- */
   --transition-fast: 0.15s ease;
@@ -65,17 +69,18 @@
 
 body {
   margin: 0;
+  min-width: 280px;
   font-family: var(--font-family);
   font-size: var(--font-size-base);
+  font-weight: 400;
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
 
-button {
-  font-family: inherit;
-}
-
-input {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
 }

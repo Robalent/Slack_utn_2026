@@ -1,0 +1,26 @@
+.welcome-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+}
+
+.material-symbols-outlined{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-title{
+    display: flex;
+    justify-content: center;
+}
+
+.welcome-text{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-top: -1rem;
+}

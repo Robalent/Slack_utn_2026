@@ -37,8 +37,15 @@ export default function WorkspaceById() {
         <div className="workspace-info">
             <h2 className="workspace-info__name">{workspace_response.data.workspace_selected.nombre}</h2>
 
-            <Link to={`/workspace/${workspace_id}/edit`}>Editar Workspace</Link>
-            <button onClick={handleDelete}>Eliminar Workspace</button>
+            <div className="tools-container">
+                <Link to={`/workspace/${workspace_id}/edit`} data-tooltip='Editar Workspace'><span className="material-symbols-outlined">
+                    edit
+                </span></Link>
+                
+                <button onClick={handleDelete} data-tooltip='Eliminar Workspace'><span className="material-symbols-outlined">
+                    delete
+                </span></button>
+            </div>
         </div>
     )
 }
