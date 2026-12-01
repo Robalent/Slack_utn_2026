@@ -4,6 +4,7 @@ import MembersList from "../../Components/MembersList/MembersList"
 import WorkspaceById from "../../Components/WorkspaceById/WorkspaceById"
 import WorkspaceContextProvider from "../../Context/WorkspaceContext"
 import "./WorkspaceScreen.css"
+import { Link } from "react-router"
 
 function WorkspaceScreen() {
     return (
@@ -37,6 +38,9 @@ function WorkspaceScreen() {
                     <aside className="workspace__sidebar">
                         <ChannelsList />
                         <MembersList />
+                        <div className="sidebar-footer">
+                            <Link to="/home"> ← Volver a la pantalla principal</Link>
+                        </div>
                     </aside>
 
                     <main className="workspace__main">

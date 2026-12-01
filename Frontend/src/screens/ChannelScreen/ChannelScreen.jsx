@@ -3,9 +3,7 @@ import ChannelContextProvider from "../../Context/ChannelContext";
 
 function ChannelScreen(){
     return(
-        <ChannelContextProvider>
-            <Channel/>
-        </ChannelContextProvider>
+        <Channel/>
     )
 }
 

@@ -44,3 +44,21 @@ export async function getChannelById(request, response) {
         }
     })
 }
+
+export async function updateChannel(request, response) {
+    const {name, description} = request.body
+    const {channel_id, workspace_id} = request.params
+
+    const channel_updated = await channel_service.updateChannel({
+        channel_id, workspace_id, name, description
+    })
+
+    return response.status(200).send({
+        ok: true,
+        status:200,
+        message: "Canal actualizado correctamente",
+        data: {
+            channel_updated
+        }
+    })
+}

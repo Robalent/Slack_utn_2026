@@ -5,9 +5,8 @@ import { WorkspaceContext } from "../../Context/WorkspaceContext";
 import useForm from "../../hooks/useForm";
 import useRequest from "../../hooks/useRequest";
 import { updateWorkspace } from "../../services/workspaceService";
-import Message from "../../Components/Message/Message";
-import { Button } from "../../Components/Form/Form";
 import './EditWorkspaceScreen.css'
+import EditWorkspaceForm from "../../Components/EditWorkspaceForm/EditWorkspaceForm";
 
 function EditWorkspaceScreen() {
     const { workspace_id } = useParams()
@@ -52,29 +51,14 @@ function EditWorkspaceScreen() {
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="name">Nuevo nombre:</label>
-                <input type="text" name="name" id="name" maxLength={30} value={formState.name} onChange={handleChangeInput} />
-                <p>{formState.name.length}/30 caracteres</p>
-
-                <label htmlFor="description">Nueva descripción:</label>
-                <textarea name="description" id="description" value={formState.description} onChange={handleChangeInput}></textarea>
-
-                {
-                    error && !loading &&
-                    <Message type="error">
-                        ERROR: {error}
-                    </Message>
-                }
-                <Button type="submit" loading={loading}>
-                    Editar Workspace
-                </Button>
-                <Button className="exit-edit" type="button" onClick={function() {
-                    navigate(`/workspace/${workspace_id}`)    
-                }}>Cancelar</Button>
-            </form>
-        </div>
+        <EditWorkspaceForm
+            formState={formState}
+            handleChangeInput={handleChangeInput}
+            handleSubmit={handleSubmit}
+            error={error}
+            loading={loading}
+            onCancel={() => navigate(`/workspace/${workspace_id}`)}
+        />
     )
 
 }

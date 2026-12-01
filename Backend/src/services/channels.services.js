@@ -1,6 +1,7 @@
 import mongoose from "mongoose"
 import channel_repository from "../repositories/channel.repository.js"
 import ServerError from "../utils/error.util.js"
+import workspace_repository from "../repositories/workspace.repository.js"
 
 export async function getAllChannelsByWorkspaceId({ workspace_id }) {
     const channels = await channel_repository.getAllChannelsByWorkspaceId(workspace_id)
@@ -18,7 +19,7 @@ export async function createChannel({ name, workspace_id, description }) {
     return channel_created
 }
 
-export async function getChannelById({channel_id, workspace_id}) {
+export async function getChannelById({ channel_id, workspace_id }) {
     if (!mongoose.isValidObjectId(channel_id)) {
         throw new ServerError('El ID del canal es incorrecto', 400)
     }
@@ -34,4 +35,14 @@ export async function getChannelById({channel_id, workspace_id}) {
     }
 
     return channel
+}
+
+export async function updateChannel({ channel_id, workspace_id, name, description }) {
+    const channel = await getChannelById({ channel_id, workspace_id })
+    if (!name || !name.trim()) {
+        throw new ServerError('nombre es un campo obligatorio', 400)
+    }
+
+    const channel_updated = await channel_repository.updateById(channel_id, { name: name, description: description })
+    return channel_updated
 }

@@ -58,3 +58,24 @@ export async function createChannel(name, description, workspace_id) {
     }
     return response_body
 }
+
+export async function updateChannel(name, description, channel_id, workspace_id) {
+    const auth_token = localStorage.getItem('auth_token')
+    const response_http = await fetch (
+        API_URL + '/api/workspaces/' + workspace_id + '/channels/' + channel_id,
+        {
+            method: 'PUT',
+            headers: {
+                'Authorization': `bearer ${auth_token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, description })
+        }
+    )
+    const response_body = await response_http.json()
+
+    if (!response_body.ok) {
+        throw new Error(response_body.message)
+    }
+    return response_body
+}

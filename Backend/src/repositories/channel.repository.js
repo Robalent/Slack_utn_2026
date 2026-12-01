@@ -15,7 +15,7 @@ class ChannelRepository {
     }
 
     async updateById(channel_id,{name, description}){
-        const result = await Channel.findByIdAndUpdate(channel_id, {nombre: name, descripcion: description})
+        const result = await Channel.findByIdAndUpdate(channel_id, {nombre: name, descripcion: description}, { new: true })
         return result
     }
 
