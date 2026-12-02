@@ -10,6 +10,7 @@ export default function WorkspaceById() {
     const { workspace_response, workspace_error, workspace_loading } = useContext(WorkspaceContext)
     const navigate = useNavigate()
     const { error, loading, sendRequest } = useRequest()
+    const user_role = workspace_response?.data?.membership?.rol
 
     async function handleDelete() {
         const deleted_workspace = window.confirm('¿Estás seguro de que querés eliminar este workspace?')
@@ -37,15 +38,21 @@ export default function WorkspaceById() {
         <div className="workspace-info">
             <h2 className="workspace-info__name">{workspace_response.data.workspace_selected.nombre}</h2>
 
-            <div className="tools-container">
-                <Link to={`/workspace/${workspace_id}/edit`} data-tooltip='Editar Workspace'><span className="material-symbols-outlined">
-                    edit
-                </span></Link>
-                
-                <button onClick={handleDelete} data-tooltip='Eliminar Workspace'><span className="material-symbols-outlined">
-                    delete
-                </span></button>
-            </div>
+            {(user_role === 'admin' || user_role === 'owner') && (
+                <div className="tools-container">
+                    <Link to={`/workspace/${workspace_id}/edit`} data-tooltip='Editar Workspace'>
+                        <span className="material-symbols-outlined">
+                            edit
+                        </span>
+                    </Link>
+
+                    <button onClick={handleDelete} data-tooltip='Eliminar Workspace'>
+                        <span className="material-symbols-outlined">
+                            delete
+                        </span>
+                    </button>
+                </div>
+            )}
         </div>
     )
 }

@@ -6,12 +6,15 @@ import "./Channel.css"
 import { Link, useNavigate, useParams } from "react-router";
 import useRequest from "../../hooks/useRequest.jsx";
 import { deleteChannel } from "../../services/channelService.js";
+import { WorkspaceContext } from "../../Context/WorkspaceContext.jsx";
 
 export default function Channel() {
     const { channel_response, channel_error, channel_loading } = useContext(ChannelContext)
+    const { workspace_response } = useContext(WorkspaceContext)
     const { workspace_id, channel_id } = useParams()
     const { response, error, loading, sendRequest } = useRequest()
     const navigate = useNavigate()
+    const user_role = workspace_response?.data?.membership?.rol
 
     async function handleDelete() {
         const confirm_delete_channel = window.confirm('¿Estás seguro de que querés eliminar este canal?')
@@ -20,8 +23,8 @@ export default function Channel() {
                 () => deleteChannel(workspace_id, channel_id)
             )
             if (response && response.ok) {
-            navigate(`/workspace/${workspace_id}`)
-        }
+                navigate(`/workspace/${workspace_id}`)
+            }
         }
     }
 
@@ -37,15 +40,21 @@ export default function Channel() {
     return <div className="channel">
         <div className="channel-info">
             <h2 className="channel-info-name">{channel_response.data.channel_selected.nombre}</h2>
-            <div className="tools-container">
-                <Link to={`/workspace/${workspace_id}/${channel_id}/edit`} data-tooltip='Editar Channel'><span className="material-symbols-outlined">
-                    edit
-                </span></Link>
+            {(user_role === 'admin' || user_role === 'owner') && (
+                <div className="tools-container">
+                    <Link to={`/workspace/${workspace_id}/${channel_id}/edit`} data-tooltip='Editar Channel'>
+                        <span className="material-symbols-outlined">
+                            edit
+                        </span>
+                    </Link>
 
-                <button onClick={handleDelete} data-tooltip='Eliminar Channel'><span className="material-symbols-outlined">
-                delete
-            </span></button>
-            </div>
+                    <button onClick={handleDelete} data-tooltip='Eliminar Channel'>
+                        <span className="material-symbols-outlined">
+                            delete
+                        </span>
+                    </button>
+                </div>
+            )}
         </div>
         <hr />
         <Messages />
