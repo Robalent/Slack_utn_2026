@@ -62,3 +62,19 @@ export async function updateChannel(request, response) {
         }
     })
 }
+
+export async function deleteChannel(request, response) {
+    const {channel_id, workspace_id} = request.params
+    const deleted_channel = await channel_service.deleteChannel({
+        channel_id, workspace_id 
+    })
+
+    return response.status(200).send({
+        ok: true, 
+        status: 200,
+        message: "Canal eliminado correctamente",
+        data: {
+            deleted_channel
+        }
+    })
+ }

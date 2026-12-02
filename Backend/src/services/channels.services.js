@@ -2,6 +2,7 @@ import mongoose from "mongoose"
 import channel_repository from "../repositories/channel.repository.js"
 import ServerError from "../utils/error.util.js"
 import workspace_repository from "../repositories/workspace.repository.js"
+import messagechannel_repository from "../repositories/messageChannel.repository.js"
 
 export async function getAllChannelsByWorkspaceId({ workspace_id }) {
     const channels = await channel_repository.getAllChannelsByWorkspaceId(workspace_id)
@@ -45,4 +46,12 @@ export async function updateChannel({ channel_id, workspace_id, name, descriptio
 
     const channel_updated = await channel_repository.updateById(channel_id, { name: name, description: description })
     return channel_updated
+}
+
+export async function deleteChannel({channel_id, workspace_id}) {
+    const channel = await getChannelById({channel_id, workspace_id})
+    await messagechannel_repository.deleteAllMessagesByChannelId(channel_id)
+    const deleted_channel = await channel_repository.deleteById(channel_id)
+
+    return deleted_channel
 }
