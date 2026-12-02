@@ -124,7 +124,7 @@
 
 @media (max-width: 420px) {
   .new-channel-modal {
-    align-items: flex-start;
+    align-items: center;
     padding: 10px;
   }
 

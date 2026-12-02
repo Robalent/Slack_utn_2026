@@ -242,7 +242,7 @@
 
 @media (max-width: 420px) {
   .modal {
-    align-items: flex-start;
+    align-items: center;
     padding: 10px;
   }
 
