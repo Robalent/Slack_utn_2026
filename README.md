@@ -86,6 +86,6 @@ Frontend/
 
 La aplicación está desplegada en Vercel:
 
-**https://slack-utn-2026.vercel.app**
+**https://slack-utn-2026.vercel.app/register**
 
 El archivo `vercel.json` redirige todas las rutas a `index.html` para el funcionamiento del ruteo del lado del cliente.
