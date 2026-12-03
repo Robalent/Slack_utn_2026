@@ -22,7 +22,7 @@ export async function createMessages(request, response){
 
     const message_created = await messagechannel_service.createMessages({content, user_id, channel_id})
 
-    return response.send({
+    return response.status(201).send({
         ok: true,
         message: 'Mensaje creado correctamente',
         status:201,

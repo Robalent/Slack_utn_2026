@@ -19,7 +19,7 @@ function errorHandlerMiddleware(error, request, response, next) {
     else {
         console.log('[Middleware de Error]:', error)
         //Error generico
-        return response.send(
+        return response.status(500).send(
             {
                 ok: false,
                 status: 500,

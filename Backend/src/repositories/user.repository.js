@@ -10,7 +10,7 @@ class UserRepository {
     }
 
     async get() {
-        const result = await User.find()
+        const result = await User.find().select("-password")
         return result
     }
 
@@ -46,7 +46,7 @@ class UserRepository {
     }
 
     async getById(user_id) {
-        const result = await User.findById(user_id)
+        const result = await User.findById(user_id).select("-password")
         return result
     }
 
