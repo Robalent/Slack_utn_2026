@@ -288,11 +288,9 @@ Relaciones: un usuario tiene muchas membresías; un workspace tiene muchas membr
 ## 10. Limitaciones y pendientes
 
 - **Mensajes directos:** solo existe el modelo; no hay endpoints. Además, `directMessage.model.js` contiene `mongoose.modelI` y un import sin `.js`, por lo que fallaría si se cargara.
-- **Usuarios públicos:** `GET /api/users` y `GET /api/users/:user_id` no requieren autenticación y devuelven el documento completo, incluido el hash de contraseña.
+- **Usuarios públicos:** `GET /api/users` y `GET /api/users/:user_id` no requieren autenticación.
 - **Miembros incompletos:** no hay endpoints para actualizar rol, eliminar membresías o abandonar un workspace.
 - **Creación de canales:** cualquier miembro puede crear canales; actualizar y eliminar está restringido a `owner`/`admin`.
-- **Estado inconsistente al crear mensajes:** responde HTTP `200`, pero el body indica `status: 201`.
-- **Errores inesperados:** el middleware de errores responde HTTP `200` con `status: 500` en el body.
 - **`.env.example` incompleto:** solo incluye `URL_BACKEND` y `URL_FRONTEND`.
 - **Sin tests:** `npm test` es un placeholder.
 - **Sin paginación ni filtros:** los listados devuelven todos los registros.
